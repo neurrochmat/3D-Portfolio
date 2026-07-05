@@ -6,7 +6,7 @@ export const translations = {
     nav_home: "Home",
     nav_about: "About",
     nav_project: "Projects",
-    nav_achievements: "Achievements",
+    nav_achievements: "Certifications",
     nav_skills: "Skills",
     nav_testimonials: "Testimonials",
     nav_contact: "Contact",
@@ -36,8 +36,8 @@ export const translations = {
     works_nav_images: "Images",
 
     // Achievements
-    achievements_subtitle: "What I have Achieved so far",
-    achievements_title: "Achievements.",
+    achievements_subtitle: "Certifications I have obtained",
+    achievements_title: "Certifications.",
     achievements_view_credential: "View Credential",
 
     // Skills
@@ -94,8 +94,8 @@ export const translations = {
     works_nav_images: "Gambar",
 
     // Achievements
-    achievements_subtitle: "Apa yang telah saya capai sejauh ini",
-    achievements_title: "Pencapaian.",
+    achievements_subtitle: "Sertifikasi yang telah saya peroleh",
+    achievements_title: "Sertifikasi.",
     achievements_view_credential: "Lihat Sertifikat",
 
     // Skills
