@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 
 import useParallax from "../reactbits/hooks/useParallax";
 import { styles } from "../styles";
@@ -7,13 +8,11 @@ import useMediaQuery from "../utils/useMediaQuery";
 import { ComputersCanvas } from "./canvas";
 
 const Hero = () => {
+  const { language, t } = useLanguage();
   const [typedText, setTypedText] = useState("");
-  const typedItems = [
-    "IT Developer",
-    "Full-Stack Developer",
-    "Mobile Developer",
-    "Automation Developer",
-  ];
+  const typedItems = language === "en"
+    ? ["IT Developer", "Full-Stack Developer", "Mobile Developer", "Automation Developer"]
+    : ["IT Developer", "Full-Stack Web & Mobile", "Developer Mobile", "Developer Bot Otomatisasi"];
   const [itemIndex, setItemIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
@@ -24,6 +23,12 @@ const Hero = () => {
     maxOffset: 15,
     enabled: !isMobile,
   });
+
+  useEffect(() => {
+    setTypedText("");
+    setCharIndex(0);
+    setItemIndex(0);
+  }, [language]);
 
   useEffect(() => {
     const typeItem = () => {
@@ -81,7 +86,7 @@ const Hero = () => {
               |
             </span>
             <br />
-            <b>Membangun aplikasi web dan mobile full-stack yang andal dan berskala besar.</b>
+            <b>{t("hero_tagline")}</b>
           </p>
         </div>
       </div>

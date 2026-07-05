@@ -27,15 +27,17 @@ export const SkillNames = {
 };
 
 // Skill type (for reference)
-// id: number, name: string, label: string, shortDescription: string, color: string, icon: string
+// id: number, name: string, label: string, shortDescription: { en: string, id: string }, color: string, icon: string
 
 export const SKILLS = {
   js: {
     id: 1,
     name: "js",
     label: "JavaScript",
-    shortDescription:
-      "Bahasa scripting utama untuk membuat halaman web yang interaktif dan dinamis.",
+    shortDescription: {
+      en: "A scripting language used to make web pages interactive and dynamic.",
+      id: "Bahasa scripting utama untuk membuat halaman web yang interaktif dan dinamis.",
+    },
     color: "#f0db4f",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
   },
@@ -43,8 +45,10 @@ export const SKILLS = {
     id: 2,
     name: "ts",
     label: "TypeScript",
-    shortDescription:
-      "Superset JavaScript yang menambahkan tipe statis untuk pengembangan aplikasi yang lebih aman dan terstruktur.",
+    shortDescription: {
+      en: "A typed superset of JavaScript that adds static typing and better tooling.",
+      id: "Superset JavaScript yang menambahkan tipe statis untuk pengembangan aplikasi yang lebih aman dan terstruktur.",
+    },
     color: "#007acc",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
   },
@@ -52,8 +56,10 @@ export const SKILLS = {
     id: 3,
     name: "html",
     label: "HTML",
-    shortDescription:
-      "Bahasa markup standar untuk menyusun struktur konten halaman web.",
+    shortDescription: {
+      en: "The standard markup language used to structure content on the web.",
+      id: "Bahasa markup standar untuk menyusun struktur konten halaman web.",
+    },
     color: "#e34c26",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
   },
@@ -61,8 +67,10 @@ export const SKILLS = {
     id: 4,
     name: "css",
     label: "CSS & Bootstrap",
-    shortDescription:
-      "Menggunakan CSS vanilla dan Bootstrap untuk styling tampilan web yang modern dan responsif.",
+    shortDescription: {
+      en: "Using vanilla CSS and Bootstrap for creating responsive and clean layouts.",
+      id: "Menggunakan CSS vanilla dan Bootstrap untuk styling tampilan web yang modern dan responsif.",
+    },
     color: "#563d7c",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
   },
@@ -70,8 +78,10 @@ export const SKILLS = {
     id: 5,
     name: "react",
     label: "React & Flutter",
-    shortDescription:
-      "Membangun antarmuka pengguna interaktif menggunakan React serta aplikasi mobile lintas platform dengan Flutter & Dart.",
+    shortDescription: {
+      en: "Building interactive UIs with React and cross-platform mobile apps with Flutter & Dart.",
+      id: "Membangun antarmuka pengguna interaktif menggunakan React serta aplikasi mobile lintas platform dengan Flutter & Dart.",
+    },
     color: "#61dafb",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
   },
@@ -79,8 +89,10 @@ export const SKILLS = {
     id: 6,
     name: "vue",
     label: "Vue & Bootstrap",
-    shortDescription:
-      "Memiliki dasar pemahaman dalam membangun komponen UI dengan Vue.js serta Bootstrap.",
+    shortDescription: {
+      en: "Basic understanding of building UI components with Vue.js and Bootstrap.",
+      id: "Memiliki dasar pemahaman dalam membangun komponen UI dengan Vue.js serta Bootstrap.",
+    },
     color: "#41b883",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
   },
@@ -88,8 +100,10 @@ export const SKILLS = {
     id: 7,
     name: "nextjs",
     label: "Next.js",
-    shortDescription:
-      "Framework React untuk membangun aplikasi web full-stack dengan server-side rendering (SSR) dan optimasi SEO.",
+    shortDescription: {
+      en: "A React-based framework for server-side rendering (SSR) and SEO-optimized apps.",
+      id: "Framework React untuk membangun aplikasi web full-stack dengan server-side rendering (SSR) dan optimasi SEO.",
+    },
     color: "#fff",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
   },
@@ -97,8 +111,10 @@ export const SKILLS = {
     id: 8,
     name: "tailwind",
     label: "Tailwind CSS",
-    shortDescription:
-      "Utility-first CSS framework untuk membangun desain antarmuka kustom yang cepat dan responsif.",
+    shortDescription: {
+      en: "A utility-first CSS framework for rapid and responsive UI designs.",
+      id: "Utility-first CSS framework untuk membangun desain antarmuka kustom yang cepat dan responsif.",
+    },
     color: "#38bdf8",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg",
   },
@@ -106,8 +122,10 @@ export const SKILLS = {
     id: 9,
     name: "nodejs",
     label: "Node.js & Laravel",
-    shortDescription:
-      "Menggunakan runtime Node.js serta framework Laravel (PHP) untuk pengembangan backend server dan REST API.",
+    shortDescription: {
+      en: "Using Node.js runtime and Laravel (PHP) framework for backend servers and REST APIs.",
+      id: "Menggunakan runtime Node.js serta framework Laravel (PHP) untuk pengembangan backend server dan REST API.",
+    },
     color: "#6cc24a",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
   },
@@ -115,8 +133,10 @@ export const SKILLS = {
     id: 10,
     name: "express",
     label: "Express & PHP",
-    shortDescription:
-      "Membangun API server minimalis menggunakan Express.js serta logika bisnis web dengan PHP.",
+    shortDescription: {
+      en: "Building minimal backend APIs using Express and core PHP/Laravel web logic.",
+      id: "Membangun API server minimalis menggunakan Express.js serta logika bisnis web dengan PHP.",
+    },
     color: "#fff",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
   },
@@ -124,8 +144,10 @@ export const SKILLS = {
     id: 11,
     name: "postgres",
     label: "PostgreSQL & MySQL",
-    shortDescription:
-      "Sistem basis data relasional utama yang saya gunakan untuk manajemen data terstruktur pada aplikasi.",
+    shortDescription: {
+      en: "Relational database management systems used to design structured databases.",
+      id: "Sistem basis data relasional utama yang saya gunakan untuk manajemen data terstruktur pada aplikasi.",
+    },
     color: "#336791",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
   },
@@ -133,8 +155,10 @@ export const SKILLS = {
     id: 12,
     name: "mongodb",
     label: "MongoDB & Redis",
-    shortDescription:
-      "Menggunakan NoSQL MongoDB serta Redis caching untuk efisiensi performa dan penyimpanan data dinamis.",
+    shortDescription: {
+      en: "Using NoSQL MongoDB and Redis caching for optimized database performance.",
+      id: "Menggunakan NoSQL MongoDB serta Redis caching untuk efisiensi performa dan penyimpanan data dinamis.",
+    },
     color: "#336791",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
   },
@@ -142,8 +166,10 @@ export const SKILLS = {
     id: 13,
     name: "git",
     label: "Git",
-    shortDescription:
-      "Sistem version control terdistribusi untuk melacak perubahan kode sumber selama pengembangan.",
+    shortDescription: {
+      en: "A distributed version control system to track source code changes during development.",
+      id: "Sistem version control terdistribusi untuk melacak perubahan kode sumber selama pengembangan.",
+    },
     color: "#f1502f",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
   },
@@ -151,8 +177,10 @@ export const SKILLS = {
     id: 14,
     name: "github",
     label: "GitHub & GitLab",
-    shortDescription:
-      "Platform untuk kolaborasi kode, manajemen repositori Git, dan pipeline CI/CD dasar.",
+    shortDescription: {
+      en: "Hosting code, collaborating with teams, and setting up basic CI/CD pipelines.",
+      id: "Platform untuk kolaborasi kode, manajemen repositori Git, dan pipeline CI/CD dasar.",
+    },
     color: "#000000",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
   },
@@ -160,8 +188,10 @@ export const SKILLS = {
     id: 15,
     name: "prettier",
     label: "Prettier & VS Code",
-    shortDescription:
-      "Menggunakan Prettier untuk pemformatan kode otomatis agar konsisten dan bersih di editor VS Code.",
+    shortDescription: {
+      en: "Automated code formatting for clean, readable, and consistent code in VS Code.",
+      id: "Menggunakan Prettier untuk pemformatan kode otomatis agar konsisten dan bersih di editor VS Code.",
+    },
     color: "#f7b93a",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prettier/prettier-original.svg",
   },
@@ -169,8 +199,10 @@ export const SKILLS = {
     id: 16,
     name: "npm",
     label: "NPM & Composer",
-    shortDescription:
-      "Package manager untuk Javascript (NPM) dan PHP (Composer) dalam mengelola dependensi proyek.",
+    shortDescription: {
+      en: "Package managers for managing JavaScript (NPM) and PHP (Composer) dependencies.",
+      id: "Package manager untuk Javascript (NPM) dan PHP (Composer) dalam mengelola dependensi proyek.",
+    },
     color: "#fff",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg",
   },
@@ -178,8 +210,10 @@ export const SKILLS = {
     id: 17,
     name: "firebase",
     label: "Firebase & Supabase",
-    shortDescription:
-      "Backend-as-a-Service (BaaS) untuk autentikasi, real-time database, cloud messaging, dan storage.",
+    shortDescription: {
+      en: "Backend-as-a-Service platforms for auth, database, cloud messaging, and storage.",
+      id: "Backend-as-a-Service (BaaS) untuk autentikasi, real-time database, cloud messaging, dan storage.",
+    },
     color: "#ffca28",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
   },
@@ -187,8 +221,10 @@ export const SKILLS = {
     id: 18,
     name: "wordpress",
     label: "WordPress",
-    shortDescription:
-      "Platform CMS (Content Management System) untuk membuat dan mengelola website secara instan.",
+    shortDescription: {
+      en: "CMS platform for creating and managing websites easily.",
+      id: "Platform CMS (Content Management System) untuk membuat dan mengelola website secara instan.",
+    },
     color: "#007acc",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg",
   },
@@ -196,8 +232,10 @@ export const SKILLS = {
     id: 19,
     name: "linux",
     label: "Linux OS",
-    shortDescription:
-      "Sistem operasi open-source untuk konfigurasi server, deployment, dan lingkungan pengembangan.",
+    shortDescription: {
+      en: "Operating system used for server configuration, deployment, and development.",
+      id: "Sistem operasi open-source untuk konfigurasi server, deployment, dan lingkungan pengembangan.",
+    },
     color: "#fff",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
   },
@@ -205,8 +243,10 @@ export const SKILLS = {
     id: 20,
     name: "docker",
     label: "Docker",
-    shortDescription:
-      "Mengemas aplikasi ke dalam kontainer yang terisolasi agar berjalan konsisten di semua environment.",
+    shortDescription: {
+      en: "Containerizing applications for consistent deployment across different environments.",
+      id: "Mengemas aplikasi ke dalam kontainer yang terisolasi agar berjalan konsisten di semua environment.",
+    },
     color: "#2496ed",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
   },
@@ -214,8 +254,10 @@ export const SKILLS = {
     id: 21,
     name: "nginx",
     label: "Nginx & Reverb",
-    shortDescription:
-      "Web server/reverse proxy Nginx serta WebSocket server Laravel Reverb untuk komunikasi real-time.",
+    shortDescription: {
+      en: "Web server/reverse proxy Nginx and Laravel Reverb WebSocket server for real-time communication.",
+      id: "Web server/reverse proxy Nginx serta WebSocket server Laravel Reverb untuk komunikasi real-time.",
+    },
     color: "#008000",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
   },
@@ -223,8 +265,10 @@ export const SKILLS = {
     id: 22,
     name: "aws",
     label: "Azure & Cloud Run",
-    shortDescription:
-      "Deployment aplikasi web dan server pada Microsoft Azure VM serta Google Cloud Run.",
+    shortDescription: {
+      en: "Deploying web apps and backend services on Microsoft Azure VM and Google Cloud Run.",
+      id: "Deployment aplikasi web dan server pada Microsoft Azure VM serta Google Cloud Run.",
+    },
     color: "#ff9900",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aws/aws-original.svg",
   },
@@ -232,8 +276,10 @@ export const SKILLS = {
     id: 23,
     name: "vim",
     label: "Vim & Figma",
-    shortDescription:
-      "Penggunaan editor teks Vim untuk coding cepat di terminal, serta Figma untuk UI/UX prototyping.",
+    shortDescription: {
+      en: "Using Vim text editor for quick terminal edits and Figma for UI/UX prototyping.",
+      id: "Penggunaan editor teks Vim untuk coding cepat di terminal, serta Figma untuk UI/UX prototyping.",
+    },
     color: "#e34c26",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vim/vim-original.svg",
   },
@@ -241,8 +287,10 @@ export const SKILLS = {
     id: 24,
     name: "vercel",
     label: "Vercel",
-    shortDescription:
-      "Cloud platform untuk mendeploy aplikasi frontend dengan mudah dan integrasi CI/CD otomatis.",
+    shortDescription: {
+      en: "Cloud platform optimized for deploying frontend frameworks with automatic CI/CD.",
+      id: "Cloud platform untuk mendeploy aplikasi frontend dengan mudah dan integrasi CI/CD otomatis.",
+    },
     color: "#6cc24a",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
   },

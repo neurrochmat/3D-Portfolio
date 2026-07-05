@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { github } from "../assets";
+import { useLanguage } from "../context/LanguageContext";
 
 const getProjectImages = (project) => {
   if (!project) return [];
@@ -19,6 +20,7 @@ const ProjectModal = ({
   onNavigate,
   previewReady = false,
 }) => {
+  const { t } = useLanguage();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const projectKey = project?.name ?? "";
   const images = useMemo(() => getProjectImages(project), [project]);
@@ -421,7 +423,7 @@ const ProjectModal = ({
                     >
                       <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
-                    Key Features
+                    {t("works_features")}
                   </h3>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {project.features.map((feature, index) => (
@@ -459,7 +461,7 @@ const ProjectModal = ({
                   >
                     <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
                   </svg>
-                  Technologies Used
+                  {t("works_technologies")}
                 </h3>
                 <div className="flex flex-wrap gap-3">
                   {project.tags.map((tag, index) => (
@@ -504,7 +506,7 @@ const ProjectModal = ({
                       <path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z" />
                       <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
                     </svg>
-                    Live Demo
+                    {t("works_live_demo")}
                   </button>
                 )}
                 {/* Source Code Button */}
@@ -515,7 +517,7 @@ const ProjectModal = ({
                   className="flex-1 flex items-center justify-center gap-3 px-6 py-3 bg-white/5 hover:bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <img src={github} alt="github" className="w-6 h-6" />
-                  Source Code
+                  {t("works_source_code")}
                 </button>
               </motion.div>
 
@@ -527,26 +529,26 @@ const ProjectModal = ({
                 className="mt-6 pt-6 border-t border-white/10"
               >
                 <p className="text-xs text-gray-500 mb-2 font-semibold">
-                  KEYBOARD SHORTCUTS
+                  {t("works_shortcuts")}
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-gray-400">
                   <div>
                     <kbd className="px-2 py-1 bg-white/5 rounded border border-white/10">
                       ESC
                     </kbd>{" "}
-                    Close
+                    {t("works_modal_close")}
                   </div>
                   <div>
                     <kbd className="px-2 py-1 bg-white/5 rounded border border-white/10">
                       ←/→
                     </kbd>{" "}
-                    Projects
+                    {t("works_nav_projects")}
                   </div>
                   <div>
                     <kbd className="px-2 py-1 bg-white/5 rounded border border-white/10">
                       ↑/↓
                     </kbd>{" "}
-                    Images
+                    {t("works_nav_images")}
                   </div>
                 </div>
               </motion.div>

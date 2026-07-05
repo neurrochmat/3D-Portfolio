@@ -11,8 +11,10 @@ import { achievements } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
 import { textVariant } from "../utils/motion";
+import { useLanguage } from "../context/LanguageContext";
 
 const AchievementCard = ({ Achievement }) => {
+  const { t } = useLanguage();
   return (
     <VerticalTimelineElement
       contentStyle={{
@@ -61,7 +63,7 @@ const AchievementCard = ({ Achievement }) => {
                   rel="noopener noreferrer"
                   className="text-blue-400 underline hover:text-blue-300 transition-colors duration-200"
                 >
-                  View Credential
+                  {t("achievements_view_credential")}
                 </a>
               </div>
             )}
@@ -73,20 +75,22 @@ const AchievementCard = ({ Achievement }) => {
 };
 
 const Achievement = () => {
+  const { language, t } = useLanguage();
+  const currentAchievements = achievements[language] || achievements.en;
   return (
     <>
       <motion.div variants={textVariant()}>
         <p className={`${styles.sectionSubText} text-center`}>
-          What I have Achieved so far
+          {t("achievements_subtitle")}
         </p>
         <h2 className={`${styles.sectionHeadText} text-center`}>
-          Achievements.
+          {t("achievements_title")}
         </h2>
       </motion.div>
 
       <div className="mt-20 flex flex-col">
         <VerticalTimeline>
-          {achievements.map((achievement, index) => (
+          {currentAchievements.map((achievement, index) => (
             <AchievementCard
               key={`Achievement-${index}`}
               Achievement={achievement}

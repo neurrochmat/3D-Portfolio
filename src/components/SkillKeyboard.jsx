@@ -9,6 +9,7 @@ import { SKILLS, SkillNames } from "../constants/skills";
 import { sleep } from "../utils/sleep";
 import useMediaQuery from "../utils/useMediaQuery";
 import soundEffects from "../utils/soundEffects";
+import { useLanguage } from "../context/LanguageContext";
 
 // Lazy-load the Spline React component for 3D rendering
 const Spline = React.lazy(() => import("@splinetool/react-spline"));
@@ -69,6 +70,7 @@ const STATES = {
 };
 
 const SkillKeyboard = () => {
+  const { language, t } = useLanguage();
   // Detect if the user is on a mobile device
   const isMobile = useMediaQuery("(max-width: 768px)");
   // Ref for the Spline component instance
@@ -139,8 +141,9 @@ const SkillKeyboard = () => {
   useEffect(() => {
     if (!selectedSkill || !splineApp) return;
     splineApp.setVariable("heading", selectedSkill.label);
-    splineApp.setVariable("desc", selectedSkill.shortDescription);
-  }, [selectedSkill, splineApp]);
+    const desc = selectedSkill.shortDescription[language] || selectedSkill.shortDescription.en;
+    splineApp.setVariable("desc", desc);
+  }, [selectedSkill, splineApp, language]);
 
   // Show/hide skill labels depending on section and device
   useEffect(() => {
@@ -305,10 +308,10 @@ const SkillKeyboard = () => {
             textShadow: "0 2px 16px rgba(0,0,0,0.2)",
           }}
         >
-          Skills
+          {t("skills_title")}
         </h2>
         <p style={{ textAlign: "center", color: "#aaa" }}>
-          (hint: press a key)
+          {t("skills_hint")}
         </p>
         {/* Suspense fallback while loading the Spline 3D scene */}
         <Suspense fallback={<div>Loading 3D Keyboard...</div>}>

@@ -9,8 +9,10 @@ import { styles } from "../styles";
 import { slideIn } from "../utils/motion";
 import { EarthCanvas } from "./canvas";
 import Toast from "./ui/toast";
+import { useLanguage } from "../context/LanguageContext";
 
 const Contact = () => {
+  const { t } = useLanguage();
   const formRef = useRef();
   const [form, setForm] = useState({
     name: "",
@@ -123,7 +125,7 @@ const Contact = () => {
       )}
       <div className="w-full min-h-screen">
         <h2 className="text-white text-center font-black md:text-[60px] sm:text-[50px] xs:text-[40px] text-[30px] px-4">
-          Let's Work Together
+          {t("contact_title")}
         </h2>
         <div className="xl:mt-12 flex xl:flex-row flex-col-reverse gap-6 lg:gap-10 overflow-hidden text-white px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -131,12 +133,12 @@ const Contact = () => {
             className="flex-[0.75] w-full xl:w-[40rem] bg-[#111522] p-4 sm:p-6 lg:p-8 rounded-2xl"
           >
             <p className={`text-[#8ec5ff] ${styles.sectionSubText}`}>
-              Get in touch
+              {t("contact_subtitle")}
             </p>
             <h3
               className={`${styles.sectionHeadText} text-[28px] sm:text-[32px] lg:text-[36px]`}
             >
-              Contact.
+              {t("contact_header")}
             </h3>
 
             <form
@@ -147,40 +149,40 @@ const Contact = () => {
             >
               <label className="flex flex-col">
                 <span className="font-medium text-[#8ec5ff] mb-2 sm:mb-4 text-sm sm:text-base">
-                  Full name
+                  {t("contact_name_label")}
                 </span>
                 <input
                   type="text"
                   name="name"
                   value={form.name}
                   onChange={handleChange}
-                  placeholder="Your Name"
+                  placeholder={t("contact_name_placeholder")}
                   className="bg-[#07080d] py-3 sm:py-4 px-4 sm:px-6 placeholder:text-[#fafafa8a] rounded-lg outline-none border-none font-medium text-sm sm:text-base w-full"
                 />
               </label>
               <label className="flex flex-col">
                 <span className="font-medium text-[#8ec5ff] mb-2 sm:mb-4 text-sm sm:text-base">
-                  Email Address
+                  {t("contact_email_label")}
                 </span>
                 <input
                   type="email"
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="you@example.com"
+                  placeholder={t("contact_email_placeholder")}
                   className="bg-[#07080d] py-3 sm:py-4 px-4 sm:px-6 placeholder:text-[#fafafa8a] rounded-lg outline-none border-none font-medium text-sm sm:text-base w-full"
                 />
               </label>
               <label className="flex flex-col">
                 <span className="font-medium text-[#8ec5ff] mb-2 sm:mb-4 text-sm sm:text-base">
-                  Your Message
+                  {t("contact_message_label")}
                 </span>
                 <textarea
                   rows={5}
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Tell me about your project,"
+                  placeholder={t("contact_message_placeholder")}
                   className="bg-[#07080d] py-3 sm:py-4 px-4 sm:px-6 placeholder:text-[#fafafa8a] rounded-lg outline-none border-none font-medium text-sm sm:text-base w-full resize-none"
                 />
               </label>
@@ -191,7 +193,7 @@ const Contact = () => {
                 style={magneticStyle}
                 className="bg-[#07080d] py-3 px-6 sm:px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary text-sm sm:text-base hover:bg-[#0a0b12] transition-colors duration-200"
               >
-                {loading ? "Sending..." : "Send"}
+                {loading ? t("contact_sending_btn") : t("contact_send_btn")}
               </button>
             </form>
           </motion.div>

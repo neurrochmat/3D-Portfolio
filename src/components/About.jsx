@@ -6,6 +6,7 @@ import { SectionWrapper } from "../hoc";
 import useMagnetic from "../reactbits/hooks/useMagnetic";
 import { styles } from "../styles";
 import { fadeIn, textVariant } from "../utils/motion";
+import { useLanguage } from "../context/LanguageContext";
 
 const ServiceCard = ({ index, title, icon }) => (
   <Tilt className="xs:w-[255px] w-full">
@@ -36,6 +37,7 @@ const ServiceCard = ({ index, title, icon }) => (
 );
 
 const About = () => {
+  const { t } = useLanguage();
   const { ref: resumeButtonRef, style: magneticStyle } = useMagnetic({
     radius: 100,
     strength: 0.3,
@@ -44,15 +46,15 @@ const About = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
+        <p className={styles.sectionSubText}>{t("about_intro")}</p>
+        <h2 className={styles.sectionHeadText}>{t("about_overview")}</h2>
       </motion.div>
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
         className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
       >
-        Saya Nur Rahmat Hidayat, seorang mahasiswa D3 Teknik Informatika di Politeknik Negeri Semarang (IPK 3.85/4.00) dengan pengalaman nyata membangun website dan aplikasi mobile. Saya terbiasa mengerjakan proyek dari tahap desain, pengembangan, hingga deployment ke production server. Saya menguasai HTML, CSS, JavaScript, PHP, Laravel, Next.js, dan Flutter, serta berpengalaman mengintegrasikan payment gateway, REST API, dan IoT. Saya berfokus untuk menciptakan solusi digital yang efisien, berskala besar, dan ramah pengguna.
+        {t("about_description")}
       </motion.p>
       <button
         ref={resumeButtonRef}
@@ -67,7 +69,7 @@ const About = () => {
       >
         <span className="font-semibold flex gap-1.5 items-center">
           <RiBriefcase4Fill />
-          Download Resume
+          {t("about_resume_btn")}
         </span>
       </button>
     </>

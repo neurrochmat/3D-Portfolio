@@ -4,6 +4,7 @@ import { Tilt } from "react-tilt";
 
 import { github } from "../assets";
 import { projects, words } from "../constants";
+import { useLanguage } from "../context/LanguageContext";
 import { SectionWrapper } from "../hoc";
 import useCardIntent from "../reactbits/hooks/useCardIntent";
 import useParallax from "../reactbits/hooks/useParallax";
@@ -142,13 +143,15 @@ const ProjectCard = ({ index, name, image, source_code_link, onOpenModal }) => {
 };
 
 const Works = () => {
+  const { language, t } = useLanguage();
+  const currentProjects = projects[language] || projects.en;
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentProjectIndex, setCurrentProjectIndex] = useState(-1);
   const [modalPreviewReady, setModalPreviewReady] = useState(false);
 
   const handleOpenModal = (project, previewReady = false) => {
-    const index = projects.findIndex((p) => p.name === project.name);
+    const index = currentProjects.findIndex((p) => p.name === project.name);
     setCurrentProjectIndex(index);
     setSelectedProject(project);
     setModalPreviewReady(previewReady);
@@ -165,9 +168,9 @@ const Works = () => {
   };
 
   const handleNavigateProject = (newIndex) => {
-    if (newIndex >= 0 && newIndex < projects.length) {
+    if (newIndex >= 0 && newIndex < currentProjects.length) {
       setCurrentProjectIndex(newIndex);
-      setSelectedProject(projects[newIndex]);
+      setSelectedProject(currentProjects[newIndex]);
     }
   };
 
@@ -175,8 +178,8 @@ const Works = () => {
     <>
       <div>
         <motion.div variants={textVariant()}>
-          <p className={`${styles.sectionSubText} `}>My work</p>
-          <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
+          <p className={`${styles.sectionSubText} `}>{t("works_subtitle")}</p>
+          <h2 className={`${styles.sectionHeadText}`}>{t("works_title")}</h2>
         </motion.div>
         <div className="hero-text">
           <motion.span
@@ -184,7 +187,7 @@ const Works = () => {
             className="mt-3 text-secondary text-[30px] max-w-3xl leading-[50px]"
           >
             <h1>
-              Shaping
+              {t("works_shaping_start")}
               <span className="slide pl-3">
                 <span className="wrapper">
                   {words.map((word, index) => (
@@ -211,12 +214,12 @@ const Works = () => {
                 </span>
               </span>
             </h1>
-            <h1>into Real Projects that Deliver Results</h1>
+            <h1>{t("works_shaping_end")}</h1>
           </motion.span>
         </div>
 
         <div className="mt-20 flex flex-wrap gap-10">
-          {projects.map((project, index) => (
+          {currentProjects.map((project, index) => (
             <ProjectCard
               key={`project-${index}`}
               index={index}
@@ -234,7 +237,7 @@ const Works = () => {
         project={selectedProject}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        projects={projects}
+        projects={currentProjects}
         currentIndex={currentProjectIndex}
         onNavigate={handleNavigateProject}
         previewReady={modalPreviewReady}

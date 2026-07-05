@@ -12,6 +12,7 @@ import {
   logo,
 } from "../assets";
 import useNavPeek from "../reactbits/hooks/useNavPeek";
+import { useLanguage } from "../context/LanguageContext";
 
 const NAV_LINKS = [
   { title: "home", href: "#hero", img: portfolio },
@@ -99,6 +100,7 @@ function getChars(word) {
 }
 
 const Navbar = () => {
+  const { language, toggleLanguage, t } = useLanguage();
   const [isActive, setIsActive] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const {
@@ -146,11 +148,18 @@ const Navbar = () => {
             <img src={logo} alt="logo" className="h-16 object-contain" />
           </span>
         </a> */}
-        <button
-          onClick={() => setIsActive((v) => !v)}
-          className="flex items-center justify-center gap-3 m-0 p-0 h-6 bg-transparent text-base font-normal"
-          style={{ margin: window.innerWidth >= 600 ? "20px" : "15px" }}
-        >
+        <div className="flex items-center gap-4 ml-auto">
+          <button
+            onClick={toggleLanguage}
+            className="text-white hover:text-[#915EFF] font-bold text-sm bg-transparent border border-white/20 hover:border-[#915EFF]/50 px-3.5 py-1.5 rounded-full transition-all duration-300 shadow-sm"
+          >
+            {language === "en" ? "EN" : "ID"}
+          </button>
+          <button
+            onClick={() => setIsActive((v) => !v)}
+            className="flex items-center justify-center gap-3 m-0 p-0 h-6 bg-transparent text-base font-normal"
+            style={{ margin: window.innerWidth >= 600 ? "20px" : "15px" }}
+          >
           <div
             className="relative flex items-center text-[22px]"
             style={{ minWidth: 60 }}
@@ -165,7 +174,7 @@ const Navbar = () => {
                 left: 0,
               }}
             >
-              Menu
+              {t("nav_menu")}
             </motion.p>
             <motion.p
               variants={opacity}
@@ -177,7 +186,7 @@ const Navbar = () => {
                 left: 0,
               }}
             >
-              Close
+              {t("nav_close")}
             </motion.p>
           </div>
           <div className="relative w-[22.5px] h-[16px] flex flex-col justify-center items-center mx-2">
@@ -215,6 +224,7 @@ const Navbar = () => {
           </div>
         </button>
       </div>
+    </div>
       <motion.div
         variants={height}
         initial="initial"
@@ -263,7 +273,7 @@ const Navbar = () => {
                             : "none",
                       }}
                     >
-                      {getChars(link.title.toUpperCase())}
+                      {getChars(t('nav_' + link.title).toUpperCase())}
                     </motion.p>
                     <motion.div
                       layoutId={`${isActive ? "" : "underline"}`}
