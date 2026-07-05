@@ -44,8 +44,8 @@ export const achievements = {
         "Database Design Certificate",
       ],
       credential: [
-        "https://academy.oracle.com/",
-        "https://academy.oracle.com/",
+        "https://drive.google.com/file/d/1okYqdPDi6VydB2xMzmHsQFKkpPM4Yb4l/view?usp=drive_link",
+        "https://drive.google.com/file/d/1NnRMG3sMhfGywDsWc2qv-Cf-cuMvnaeN/view?usp=drive_link",
       ],
     },
     {
@@ -61,10 +61,10 @@ export const achievements = {
         "Basic Structured Query Language (SQL) Certificate",
       ],
       credential: [
-        "https://www.dicoding.com/",
-        "https://www.dicoding.com/",
-        "https://www.dicoding.com/",
-        "https://www.dicoding.com/",
+        "https://www.dicoding.com/certificates/JMZVEVKYQPN9",
+        "https://www.dicoding.com/certificates/JMZVEM74NPN9",
+        "https://www.dicoding.com/certificates/81P2LEKRNZOY",
+        "https://www.dicoding.com/certificates/81P2NMY88XOY",
       ],
     },
     {
@@ -78,8 +78,22 @@ export const achievements = {
         "Built a simple REST API with Postman & Hapi.js integration",
       ],
       credential: [
-        "https://www.dicoding.com/",
-        "https://www.dicoding.com/",
+        "https://www.dicoding.com/certificates/JMZVEEGQRPN9",
+        "https://www.dicoding.com/certificates/JMZVEEGQRPN9",
+      ],
+    },
+    {
+      title: ["MikroTik Certified Network Associate (MTCNA)"],
+      company_name: "MikroTik",
+      icon: designs,
+      iconBg: "#D9E2EC",
+      date: "2026",
+      points: [
+        "MikroTik Certified Network Associate (MTCNA) Certificate (Credential ID: 2602NA3763)",
+        "Trained in routing, switching, subnets, DHCP, firewalls, and wireless networking basics",
+      ],
+      credential: [
+        "https://mikrotik.com/certificates",
       ],
     },
   ],
@@ -95,8 +109,8 @@ export const achievements = {
         "Database Design Certificate",
       ],
       credential: [
-        "https://academy.oracle.com/",
-        "https://academy.oracle.com/",
+        "https://drive.google.com/file/d/1okYqdPDi6VydB2xMzmHsQFKkpPM4Yb4l/view?usp=drive_link",
+        "https://drive.google.com/file/d/1NnRMG3sMhfGywDsWc2qv-Cf-cuMvnaeN/view?usp=drive_link",
       ],
     },
     {
@@ -112,10 +126,10 @@ export const achievements = {
         "Belajar Dasar Structured Query Language (SQL)",
       ],
       credential: [
-        "https://www.dicoding.com/",
-        "https://www.dicoding.com/",
-        "https://www.dicoding.com/",
-        "https://www.dicoding.com/",
+        "https://www.dicoding.com/certificates/JMZVEVKYQPN9",
+        "https://www.dicoding.com/certificates/JMZVEM74NPN9",
+        "https://www.dicoding.com/certificates/81P2LEKRNZOY",
+        "https://www.dicoding.com/certificates/81P2NMY88XOY",
       ],
     },
     {
@@ -129,8 +143,22 @@ export const achievements = {
         "Membangun REST API sederhana dengan integrasi Postman & Hapi.js",
       ],
       credential: [
-        "https://www.dicoding.com/",
-        "https://www.dicoding.com/",
+        "https://www.dicoding.com/certificates/JMZVEEGQRPN9",
+        "https://www.dicoding.com/certificates/JMZVEEGQRPN9",
+      ],
+    },
+    {
+      title: ["MikroTik Certified Network Associate (MTCNA)"],
+      company_name: "MikroTik",
+      icon: designs,
+      iconBg: "#D9E2EC",
+      date: "2026",
+      points: [
+        "Sertifikasi MikroTik Certified Network Associate (MTCNA) (No. Sertifikat: 2602NA3763)",
+        "Kompeten dalam konfigurasi routing, switching, subnetting, DHCP, firewall, serta jaringan nirkabel (wireless) MikroTik RouterOS",
+      ],
+      credential: [
+        "https://mikrotik.com/certificates",
       ],
     },
   ],
